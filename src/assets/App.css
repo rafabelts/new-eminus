@@ -1,0 +1,25 @@
+#extension-root .header {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  background: #265fc8;
+  color: white;
+  width: 100%;
+  padding: 15px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+#extension-root .container {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 15px;
+  height: 85%;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}

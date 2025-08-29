@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "New eminus",
+  "version": "1.0.0",
+  "description": "Extension for adding new features for Eminus",
+
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+
+  "permissions": ["storage", "scripting", "activeTab"],
+  "content_scripts": [
+    {
+      "js": ["dist/content.js"],
+      "css": ["dist/content.css"],
+      "matches": ["https://eminus.uv.mx/eminus4/*"]
+    }
+  ],
+
+  "author": "rafabeltrans17@gmail.com"
+}
