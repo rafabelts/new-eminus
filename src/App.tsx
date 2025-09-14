@@ -1,39 +1,36 @@
+import { useEffect, useState } from "react";
 import "./assets/App.css";
+import { Card } from "./components/Card";
+import { Services } from "./services/Services";
+import type { Homework } from "./types";
+import type { Activity } from "./types/Homework";
 
 export default function App() {
+  const [acts, setActs] = useState<Array<Activity>>();
+
+  useEffect(() => {
+    async function fetchActs() {
+      const activities = new Services();
+      setActs(await activities.courseActivities());
+    }
+
+    fetchActs();
+  }, []);
+
+  const dues: Array<Homework> = [
+    {
+      activityTitle: "Principios",
+      educativeExperience: "Pruebas",
+      valor: 10,
+      dueDate: "2025-09-14T15:36:39.674Z",
+    },
+  ];
+
   return (
-    <div
-      style={{
-        flex: "0.72em",
-        marginTop: "12px",
-        borderRadius: "8px",
-        height: "100%",
-      }}
-    >
+    <div className="main-div">
       <div className="header">
-        <h1
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            fontSize: "30px",
-          }}
-        >
-          Tareas pendientes
-        </h1>
+        <h1 className="header-title">Tareas pendientes</h1>
 
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-around",
-            alignItems: "center",
-          }}
-        >
-          <div style={{ fontSize: "18px" }}>Todas las materias</div>
-        </div>
-      </div>
-
-      <div className="container">
         <div
           style={{
             display: "flex",
@@ -41,22 +38,27 @@ export default function App() {
             fontSize: "18px",
           }}
         >
-          Tareas
+          Todas las materias
         </div>
+      </div>
+
+      <div className="container">
+        <div className="combos-row">
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              fontSize: "18px",
+            }}
+          >
+            Tareas
+          </div>
+        </div>
+
+        {dues.map((due) => (
+          <Card {...due} />
+        ))}
       </div>
     </div>
   );
 }
-
-/*
-extension-root .container {
-  flex: 0.72em;
-
-  margin-top: 12px;
-  background: #f8f9fa;
-  border-radius: 8px;
-  height: 100%;
-
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-}
-*/

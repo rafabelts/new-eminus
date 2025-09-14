@@ -19,7 +19,7 @@
       "@utils/*": ["./src/utils/*"]
     },
 
-    "types": ["node"],
+    "types": ["node", "chrome"],
 
     /* Linting */
     "strict": true,

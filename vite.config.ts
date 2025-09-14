@@ -13,7 +13,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        content: resolve(__dirname, "src/contentScript.tsx"),
+        content: resolve(__dirname, "src/content-script.tsx"),
         background: resolve(__dirname, "src/background.ts"),
       },
       output: {
