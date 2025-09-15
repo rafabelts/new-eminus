@@ -73,6 +73,8 @@ function initializeExtension() {
   container.id = "extension-root";
   mainContainer.appendChild(container);
 
+  container.style.flex = "0.9";
+
   root = createRoot(container);
   root.render(<App />);
 

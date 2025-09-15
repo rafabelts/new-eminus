@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import "./assets/App.css";
-import { Card } from "./components/Card";
 import { Services } from "./services/Services";
-import type { Homework } from "./types";
-import type { Activity } from "./types/Homework";
+import type { Activity } from "./types";
+import { Card } from "./components/Card";
 
 export default function App() {
   const [acts, setActs] = useState<Array<Activity>>();
@@ -12,19 +11,12 @@ export default function App() {
     async function fetchActs() {
       const activities = new Services();
       setActs(await activities.courseActivities());
+
+      console.log(acts);
     }
 
     fetchActs();
   }, []);
-
-  const dues: Array<Homework> = [
-    {
-      activityTitle: "Principios",
-      educativeExperience: "Pruebas",
-      valor: 10,
-      dueDate: "2025-09-14T15:36:39.674Z",
-    },
-  ];
 
   return (
     <div className="main-div">
@@ -55,9 +47,13 @@ export default function App() {
           </div>
         </div>
 
-        {dues.map((due) => (
-          <Card {...due} />
-        ))}
+        {acts ? (
+          acts
+            .filter((act) => new Date(act.fechaTermino) > new Date())
+            .map((act) => <Card key={act.idActividad} {...act} />)
+        ) : (
+          <p>No hay tareas</p>
+        )}
       </div>
     </div>
   );

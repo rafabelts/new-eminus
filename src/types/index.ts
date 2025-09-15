@@ -1,1 +1,2 @@
-export { type Homework } from "./Homework";
+export type { Activity } from "./Activity";
+export type { Course } from "./Course.ts";

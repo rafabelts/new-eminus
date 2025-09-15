@@ -1,6 +1,5 @@
 import { ACTIVITIES_PATH, COURSES_PATH } from "@utils/const";
-import type { Course } from "../types/Course";
-import type { Activity } from "../types/Homework";
+import type { Course, Activity } from "../types";
 import { mapActivities } from "@utils/map-activities";
 
 export class Services {

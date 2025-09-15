@@ -1,61 +1,83 @@
-import type { Homework } from "../types";
+import { useState } from "react";
+import type { Activity } from "../types";
+import "../assets/Card.css";
+import { navigateToActivity } from "@utils/navigate-to-activity";
 
-export function Card(cardInfo: Homework) {
+export function Card(cardInfo: Activity) {
+  const [isVisible, setVisualization] = useState(false);
+
+  const diffMs =
+    new Date(cardInfo.fechaTermino).getTime() - new Date().getTime();
+
+  const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
   return (
-    <div
-      style={{
-        boxShadow: "rgba(0, 0, 0, 0.18) 0px 2px 4px",
-        borderRadius: "20px",
-        borderLeft: "4px solid green",
-        padding: "20px",
-      }}
-    >
-      <h1
+    <div className="card">
+      <div
         style={{
-          fontSize: "20px",
-          fontWeight: "bold",
-          color: "#183b78",
-          margin: 0,
+          cursor: "pointer",
         }}
+        onClick={() =>
+          navigateToActivity(cardInfo.idCurso, cardInfo.idActividad)
+        }
       >
-        {cardInfo.activityTitle}
-      </h1>
-      <p style={{ margin: "5px 0", fontStyle: "italic" }}>
-        {cardInfo.educativeExperience}
-      </p>
-      <p style={{ margin: "5px", fontSize: "10px" }}>Valor: {cardInfo.valor}</p>
+        <h1
+          style={{
+            fontSize: "18px",
+            fontWeight: "bold",
+            color: "#183b78",
+            margin: 0,
+          }}
+        >
+          {cardInfo.titulo}
+        </h1>
+        <p style={{ margin: "5px 0", fontStyle: "italic" }}>
+          {cardInfo.course ?? ""}
+        </p>
+        <p style={{ marginTop: "5px", fontSize: "12px" }}>
+          Valor: {cardInfo.valor}
+        </p>
 
-      <p
-        style={{
-          margin: "10px 0",
+        <p
+          style={{
+            marginTop: "2px",
+            marginBottom: "20px",
+            fontSize: "16px",
+            fontWeight: "bold",
+          }}
+        >
+          {new Date(cardInfo.fechaTermino).toLocaleDateString("es-MX", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          })}
+        </p>
 
-          fontWeight: "bold",
-        }}
-      >
-        {new Date(cardInfo.dueDate).toLocaleDateString("es-MX", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        })}
-      </p>
+        <p
+          className="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setVisualization(!isVisible);
+          }}
+        >
+          Ver descripción
+        </p>
+
+        {isVisible && (
+          <div>
+            <hr style={{ margin: "8px 0" }} />
+            <div dangerouslySetInnerHTML={{ __html: cardInfo.descripcion }} />
+          </div>
+        )}
+      </div>
 
       <hr style={{ margin: "8px 0" }} />
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-between",
-          margin: "10px 0",
-        }}
-      >
-        <p style={{ margin: 0 }}>10 días restantes</p>
-        <p style={{ margin: 0, color: "blue", cursor: "pointer" }}>
-          Ver descripción
-        </p>
-      </div>
+      <p style={{ margin: 0, textAlign: "right" }}>
+        {diffDays > 0 ? `${diffDays} días restantes` : "Actividad vencida"}
+      </p>
     </div>
   );
 }

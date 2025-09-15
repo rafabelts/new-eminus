@@ -1,4 +1,4 @@
-import { type Activity } from "../types/Homework";
+import type { Activity } from "../types";
 
 export const mapActivities = async (activities: Array<Activity>) => {
   return Promise.all(
@@ -6,9 +6,9 @@ export const mapActivities = async (activities: Array<Activity>) => {
       return {
         idCurso: act.idCurso,
         idActividad: act.idActividad,
-        fechaEntrega: act.fechaEntrega,
         titulo: act.titulo,
-        fechaInicio: act.fechaInicio,
+        valor: act.valor,
+        descripcion: act.descripcion,
         fechaTermino: act.fechaTermino,
       };
     }),
