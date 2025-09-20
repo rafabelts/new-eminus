@@ -6,7 +6,6 @@ function handleUrlChange(
   tab: chrome.tabs.Tab,
 ): void {
   // const targetUrl = "https://eminus.uv.mx/eminus4/page/course/list";
-
   // Detectar tanto llegadas como salidas de la URL objetivo
   if (changeInfo.url) {
     console.log("URL change detected:", changeInfo.url);

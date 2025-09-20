@@ -2,17 +2,15 @@ import { useState } from "react";
 import type { Activity } from "../types";
 import "../assets/Card.css";
 import { navigateToActivity } from "@utils/navigate-to-activity";
+import { useTimeLeft } from "../hooks/useTimeLeft";
 
 export function Card(cardInfo: Activity) {
   const [isVisible, setVisualization] = useState(false);
 
-  const diffMs =
-    new Date(cardInfo.fechaTermino).getTime() - new Date().getTime();
-
-  const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  const { showTimeLeft, statusStyle } = useTimeLeft(cardInfo.fechaTermino);
 
   return (
-    <div className="card">
+    <div className={`card ${statusStyle}`}>
       <div
         style={{
           cursor: "pointer",
@@ -75,9 +73,7 @@ export function Card(cardInfo: Activity) {
 
       <hr style={{ margin: "8px 0" }} />
 
-      <p style={{ margin: 0, textAlign: "right" }}>
-        {diffDays > 0 ? `${diffDays} días restantes` : "Actividad vencida"}
-      </p>
+      <p style={{ margin: 0, textAlign: "right" }}>{showTimeLeft}</p>
     </div>
   );
 }

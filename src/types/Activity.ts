@@ -62,4 +62,5 @@ export type Activity = {
   descripcion: string;
   fechaTermino: string;
   course?: string;
+  estadoEntrega: number;
 };

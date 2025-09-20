@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
   "name": "New eminus",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Extension for adding new features for Eminus",
   "background": {
     "service_worker": "dist/background.js"
   },
-  "permissions": ["tabs", "webNavigation", "activeTab", "storage"],
+  "permissions": ["tabs", "activeTab", "storage"],
   "host_permissions": ["https://eminus.uv.mx/eminus4/*"],
   "content_scripts": [
     {

@@ -1,22 +1,11 @@
-import { useEffect, useState } from "react";
 import "./assets/App.css";
-import { Services } from "./services/Services";
-import type { Activity } from "./types";
 import { Card } from "./components/Card";
+import { Combobox } from "./components/Combobox";
+import { customButtonStyle } from "./const/activity-combo-style";
+import { useActivities } from "./hooks/useActivities";
 
 export default function App() {
-  const [acts, setActs] = useState<Array<Activity>>();
-
-  useEffect(() => {
-    async function fetchActs() {
-      const activities = new Services();
-      setActs(await activities.courseActivities());
-
-      console.log(acts);
-    }
-
-    fetchActs();
-  }, []);
+  const { acts, status, setSelectedId, selectedStatus } = useActivities();
 
   return (
     <div className="main-div">
@@ -36,10 +25,22 @@ export default function App() {
 
       <div className="container">
         <div className="combos-row">
+          {status && selectedStatus && setSelectedId ? (
+            <Combobox
+              options={status}
+              value={selectedStatus}
+              onChange={(newValue) => {
+                if (newValue) setSelectedId(newValue.id);
+              }}
+              style={customButtonStyle}
+            />
+          ) : (
+            <div>Cargando...</div>
+          )}
+
           <div
             style={{
-              display: "flex",
-              justifyContent: "center",
+              textAlign: "center",
               fontSize: "18px",
             }}
           >
@@ -47,12 +48,12 @@ export default function App() {
           </div>
         </div>
 
-        {acts ? (
-          acts
-            .filter((act) => new Date(act.fechaTermino) > new Date())
-            .map((act) => <Card key={act.idActividad} {...act} />)
+        {acts && selectedStatus ? (
+          selectedStatus.tasks.map((task) => (
+            <Card key={task.idActividad} {...task} />
+          ))
         ) : (
-          <p>No hay tareas</p>
+          <div>No hay tareas</div>
         )}
       </div>
     </div>

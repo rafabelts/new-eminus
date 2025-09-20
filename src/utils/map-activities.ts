@@ -10,6 +10,7 @@ export const mapActivities = async (activities: Array<Activity>) => {
         valor: act.valor,
         descripcion: act.descripcion,
         fechaTermino: act.fechaTermino,
+        estadoEntrega: act.estadoEntrega,
       };
     }),
   );

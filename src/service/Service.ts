@@ -2,7 +2,7 @@ import { ACTIVITIES_PATH, COURSES_PATH } from "@utils/const";
 import type { Course, Activity } from "../types";
 import { mapActivities } from "@utils/map-activities";
 
-export class Services {
+export class Service {
   private token: string | null;
 
   constructor() {
@@ -11,6 +11,7 @@ export class Services {
 
   async courseActivities() {
     try {
+      console.log("fetching acts");
       const courses = await this.getCourses();
 
       const activities: Array<Activity> = [];
