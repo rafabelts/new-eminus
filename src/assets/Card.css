@@ -1,35 +1,26 @@
-#extension-root .card {
-  box-shadow: rgba(0, 0, 0, 0.18) 0px 2px 4px;
-  border-radius: 20px;
-  padding: 20px;
-  margin-top: 10px;
-  max-width: 322px;
-  width: 100%;
-}
-
-.card.urgent {
-  border-left: 8px solid #e53e3e !important;
-}
-
-.card.warning {
-  border-left: 8px solid #dae337 !important;
-}
-
-.card.still {
-  border-left: 8px solid #5cb559 !important;
-}
-
-#extension-root .button {
-  margin: 0;
-  background: blue;
-  color: white;
-  background: #265fc8;
-  font-weight: bold;
-  border-radius: 8px;
-  padding-right: 10px;
-  padding-left: 10px;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  cursor: pointer;
-  width: fit-content;
-}
+#extension-root .planner-card { padding: 16px; width: 100%; min-width: 0; border: 1px solid #e5e9ef; border-radius: 12px; background: #fff; box-shadow: 0 2px 5px rgba(31,48,78,.025); overflow-wrap: anywhere; }
+#extension-root .task-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+#extension-root .task-deadline { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: 5px; background: #f0f3f8; color: #61718b; font-size: 10px; font-weight: 500; line-height: 1.4; }
+#extension-root .task-deadline.warning { background: #fff4df; color: #936212; }
+#extension-root .task-deadline.urgent { background: #fcecea; color: #b34d43; }
+#extension-root .task-deadline.submitted { background: #eaf5ef; color: #3b7d59; }
+#extension-root .task-points { color: #8993a3; font-size: 10px; white-space: nowrap; }
+#extension-root .task-course { margin: 0 0 5px; color: #7b879a; font-size: 10px; font-weight: 500; letter-spacing: .3px; line-height: 1.5; }
+#extension-root .planner-card h2 { margin: 0; font-size: 15px; line-height: 1.45; font-weight: 600; }
+#extension-root .planner-card h2 button { display: block; border: 0; padding: 0; background: transparent; color: #293d5e; font: inherit; text-align: left; }
+#extension-root .planner-card h2 button:hover { color: #265fc8; }
+#extension-root .task-date { display: flex; align-items: center; gap: 6px; margin: 12px 0 14px; color: #6b7688; font-size: 11px; line-height: 1.5; }
+#extension-root .task-date svg { flex-shrink: 0; }
+#extension-root .task-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid #f0f2f5; }
+#extension-root .task-actions button { display: inline-flex; align-items: center; gap: 5px; border: 0; font-size: 11px; line-height: 1.5; border-radius: 6px; }
+#extension-root .task-description-toggle { background: transparent; color: #758197; padding: 5px 0; }
+#extension-root .task-description-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+#extension-root .task-open { color: #315997; background: #f1f4f9; padding: 5px 8px; }
+#extension-root .task-open:hover { background: #e6edf7; }
+#extension-root .task-description { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e9ecf1; font-size: 12px; line-height: 1.6; max-width: 100%; overflow: auto; }
+#extension-root .task-description img { max-width: 100%; height: auto; }
+#extension-root .is-compact .planner-card { padding: 12px; }
+#extension-root .is-compact .task-card-top { margin-bottom: 6px; }
+#extension-root .is-compact .task-date { margin: 6px 0; }
+#extension-root .is-compact .task-actions { padding-top: 6px; }
+#extension-root .is-compact .container { gap: 8px; }

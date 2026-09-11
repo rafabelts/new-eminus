@@ -13,9 +13,16 @@ function cleanup() {
   root = null;
 
   const extensionRoot = document.getElementById("extension-root");
-  const mainContainer = document.querySelector(".main-container");
+  const mainContainer = document.getElementById("eminus-main-container");
   if (extensionRoot) extensionRoot.remove();
-  if (mainContainer) mainContainer.remove();
+  if (mainContainer) {
+    const courseList = mainContainer.querySelector(".eminus-course-list");
+    if (courseList) {
+      courseList.classList.remove("eminus-course-list");
+      mainContainer.before(courseList);
+    }
+    mainContainer.remove();
+  }
 
   isInitialized = false;
 }
@@ -44,7 +51,7 @@ function initializeExtension() {
   isInitialized = true;
 
   // Adjust target container style
-  targetContainer.style.flex = "2";
+  targetContainer.classList.add("eminus-course-list");
 
   // Force list view & hide the change view button
   forceListView();
@@ -56,11 +63,8 @@ function initializeExtension() {
 
   // Create main wrapper
   const mainContainer = document.createElement("div");
-  mainContainer.className = "main-container";
+  mainContainer.id = "eminus-main-container";
   Object.assign(mainContainer.style, {
-    display: "flex",
-    flexDirection: "row",
-    gap: "5px",
     visibility: "hidden", // hide until React mounts
   });
 
@@ -72,8 +76,6 @@ function initializeExtension() {
   const container = document.createElement("div");
   container.id = "extension-root";
   mainContainer.appendChild(container);
-
-  container.style.flex = "0.9";
 
   root = createRoot(container);
   root.render(<App />);

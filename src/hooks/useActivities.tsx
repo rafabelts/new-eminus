@@ -7,6 +7,14 @@ import { Storage } from "../service/Storage";
 export function useActivities() {
   const [acts, setActs] = useState<Array<Activity>>([]);
   const [selectedId, setSelectedId] = useState<number | string>(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [now, setNow] = useState(Date.now);
+
+  useEffect(() => {
+    const interval = setInterval(() => setNow(Date.now()), 60000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     async function fetchActs() {
@@ -26,10 +34,9 @@ export function useActivities() {
       }
 
       setActs(activities);
-      console.log(`stored ${stored.activities}`);
     }
 
-    fetchActs();
+    fetchActs().catch(() => setError("No se pudieron cargar las tareas. Recarga Eminus para intentarlo de nuevo.")).finally(() => setLoading(false));
   }, []);
 
   const status = buildAssignmentStatus(acts, [
@@ -39,8 +46,15 @@ export function useActivities() {
       filter(acts) {
         return acts.filter(
           (act) =>
-            new Date(act.fechaTermino) >= new Date() && act.estadoEntrega < 1,
+            new Date(act.fechaTermino).getTime() >= now && act.estadoEntrega < 1,
         );
+      },
+    },
+    {
+      id: 3,
+      label: "Vencidas",
+      filter(acts) {
+        return acts.filter((act) => new Date(act.fechaTermino).getTime() < now && act.estadoEntrega < 1);
       },
     },
     {
@@ -54,5 +68,5 @@ export function useActivities() {
 
   const selectedStatus = status.find((opt) => opt.id === selectedId);
 
-  return { acts, status, setSelectedId, selectedStatus };
+  return { acts, status, setSelectedId, selectedStatus, loading, error, now };
 }

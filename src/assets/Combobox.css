@@ -1,0 +1,110 @@
+#extension-root .activity-filter {
+  position: relative;
+  max-width: 100%;
+}
+
+#extension-root .activity-filter-trigger,
+#extension-root .activity-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  text-align: left;
+}
+
+#extension-root .activity-filter-trigger {
+  padding: 7px 12px;
+  max-width: 100%;
+  border-radius: 10px;
+  background: #f8f9fa;
+  color: #254e9b;
+  box-shadow: inset 2px 2px 5px rgba(30, 41, 59, 0.16),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.95);
+  transition: box-shadow 150ms ease;
+}
+
+#extension-root .activity-filter-trigger:hover:not(:disabled),
+#extension-root .activity-filter-trigger[aria-expanded="true"] {
+  box-shadow: inset 3px 3px 6px rgba(30, 41, 59, 0.2),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.95);
+}
+
+#extension-root .activity-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: transparent;
+  color: #254e9b;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#extension-root .activity-filter-chevron {
+  flex-shrink: 0;
+  transition: transform 150ms ease;
+}
+
+#extension-root [aria-expanded="true"] .activity-filter-chevron {
+  transform: rotate(180deg);
+}
+
+#extension-root .activity-filter-menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(280px, 80vw);
+  padding: 6px;
+  border: 1px solid #e6eaf1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(24, 59, 120, 0.14);
+}
+
+#extension-root .activity-filter-option {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: transparent;
+  color: #526079;
+}
+
+#extension-root .activity-filter-option[aria-checked="true"],
+#extension-root .activity-filter-option:hover,
+#extension-root .activity-filter-option:focus-visible {
+  background: #f1f2f4;
+  color: #254e9b;
+}
+
+#extension-root .activity-filter-option .activity-filter-count {
+  margin-left: auto;
+  background: #e9ebee;
+}
+
+#extension-root .activity-filter-check {
+  width: 14px;
+  flex-shrink: 0;
+}
+
+#extension-root .activity-filter-trigger:focus-visible,
+#extension-root .activity-filter-option:focus-visible {
+  outline: 2px solid #265fc8;
+  outline-offset: 2px;
+}
+
+#extension-root .activity-filter-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
